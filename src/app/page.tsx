@@ -1,51 +1,55 @@
-'use client';
+"use client";
 
-import { AboutSection } from '@/components/AboutSection';
-import { ContactSection } from '@/components/ContactSection';
-import { ThemeToggle } from '@/components/ThemeToggle';
-import { motion } from 'framer-motion';
-import { 
-  ArrowUpRight, 
-  Code2, 
-  Server, 
-  Database, 
-  FolderGit2, 
-  Sparkles 
-} from 'lucide-react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa6';
+import { AboutSection } from "@/components/AboutSection";
+import { ContactSection } from "@/components/ContactSection";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Code2,
+  Server,
+  Database,
+  FolderGit2,
+  Sparkles,
+} from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
 export default function Home() {
   const projects = [
     {
-      title: 'Behind the Lyrics',
-      description: 'Aplicação musical interativa em React com sincronização de letras e integração com Spotify.',
-      techs: ['React', 'JavaScript', 'CSS Modules', 'Spotify API'],
-      link: 'https://github.com/fabinhose12',
+      title: "Feriados Municipais SP",
+      description:
+        "Projeto de extensão universitária focado em resolver demandas reais de um vendedor autônomo local, organizando feriados municipais em uma agenda visual e prática.",
+      techs: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+      link: "https://github.com/fabinhose12/feriados-municipais-sp",
     },
     {
-      title: 'DualSenseReader',
-      description: 'Aplicação C# de alto desempenho utilizando Fleck WebSockets e HidSharp para leitura em tempo real do comando PS5.',
-      techs: ['C#', '.NET', 'WebSockets', 'HidSharp'],
-      link: 'https://github.com/fabinhose12/dualsense-reader',
+      title: "DualSenseReader",
+      description:
+        "Aplicação C# de alto desempenho utilizando Fleck WebSockets e HidSharp para leitura em tempo real do comando PS5.",
+      techs: ["C#", ".NET", "WebSockets", "HidSharp"],
+      link: "https://github.com/fabinhose12/dualsense-reader",
     },
     {
-      title: 'Tournament & Match API',
-      description: 'API RESTful completa para gestão de torneios e partidas com arquitetura robusta e documentação Swagger.',
-      techs: ['ASP.NET Core', 'C#', 'SQL Server', 'Swagger'],
-      link: 'https://github.com/fabioechenique',
+      title: "GTAHub (Rockstar Games Clone)",
+      description:
+        "Recriação fiel da página oficial de GTA VI da Rockstar Games, desenvolvida para aprofundar o domínio em layouts responsivos, estilização avançada e interatividade.",
+      techs: ["HTML5", "CSS3", "JavaScript"],
+      link: "https://github.com/fabinhose12/gtahub",
     },
     {
-      title: 'Task Management System',
-      description: 'Serviço backend moderno para gestão de tarefas com autenticação JWT e validação de dados.',
-      techs: ['NestJS', 'TypeScript', 'Prisma', 'JWT'],
-      link: 'https://github.com/fabinhose12/ToDo',
+      title: "Task Management System",
+      description:
+        "Serviço backend moderno para gestão de tarefas com autenticação JWT e validação de dados.",
+      techs: ["NestJS", "TypeScript", "Prisma", "JWT"],
+      link: "https://github.com/fabinhose12/ToDo",
     },
   ];
 
   return (
     <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 px-4 py-8 sm:py-12 md:px-12 max-w-6xl mx-auto transition-colors duration-300">
       {/* Hero Section */}
-      <motion.section 
+      <motion.section
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -65,7 +69,9 @@ export default function Home() {
               Desenvolvedor Full Stack & Backend.
             </h1>
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-xl">
-              Foco no desenvolvimento de APIs de alta performance, interfaces modernas e arquiteturas escaláveis utilizando TypeScript, C#, Node.js e ecossistema React.
+              Foco no desenvolvimento de APIs de alta performance, interfaces
+              modernas e arquiteturas escaláveis utilizando TypeScript, C#,
+              Node.js e ecossistema React.
             </p>
           </div>
 
@@ -98,7 +104,10 @@ export default function Home() {
               <span className="text-base font-bold text-zinc-900 dark:text-white">
                 Tech Stack Principal
               </span>
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" title="Disponível para novos projetos" />
+              <span
+                className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
+                title="Disponível para novos projetos"
+              />
             </div>
 
             <div className="space-y-6">
@@ -108,13 +117,23 @@ export default function Home() {
                   <div className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200/80 dark:border-white/5">
                     <Code2 className="w-5 h-5" />
                   </div>
-                  <h4 className="text-base font-bold text-zinc-900 dark:text-white">Frontend</h4>
+                  <h4 className="text-base font-bold text-zinc-900 dark:text-white">
+                    Frontend
+                  </h4>
                 </div>
                 <div className="flex flex-wrap gap-1.5 pl-1">
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">React</span>
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">Next.js</span>
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">TypeScript</span>
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">Tailwind CSS</span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    React
+                  </span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    Next.js
+                  </span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    TypeScript
+                  </span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    Tailwind CSS
+                  </span>
                 </div>
               </div>
 
@@ -124,13 +143,26 @@ export default function Home() {
                   <div className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200/80 dark:border-white/5">
                     <Server className="w-5 h-5" />
                   </div>
-                  <h4 className="text-base font-bold text-zinc-900 dark:text-white">Backend</h4>
+                  <h4 className="text-base font-bold text-zinc-900 dark:text-white">
+                    Backend
+                  </h4>
                 </div>
                 <div className="flex flex-wrap gap-1.5 pl-1">
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">C# (.NET)</span>
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">Node.js</span>
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">NestJS</span>
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">PHP</span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    C# (.NET)
+                  </span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    Node.js
+                  </span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    NestJS
+                  </span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    Python
+                  </span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    PHP
+                  </span>
                 </div>
               </div>
 
@@ -140,12 +172,17 @@ export default function Home() {
                   <div className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200/80 dark:border-white/5">
                     <Database className="w-5 h-5" />
                   </div>
-                  <h4 className="text-base font-bold text-zinc-900 dark:text-white">Bancos de Dados</h4>
+                  <h4 className="text-base font-bold text-zinc-900 dark:text-white">
+                    Bancos de Dados
+                  </h4>
                 </div>
                 <div className="flex flex-wrap gap-1.5 pl-1">
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">SQL Server</span>
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">PostgreSQL</span>
-                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">MongoDB</span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    SQL Server
+                  </span>
+                  <span className="px-2.5 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 font-medium">
+                    PostgreSQL
+                  </span>
                 </div>
               </div>
             </div>
@@ -167,16 +204,16 @@ export default function Home() {
           <FolderGit2 className="w-6 h-6 text-zinc-400 dark:text-zinc-600 hidden sm:block" />
         </div>
 
-        <motion.div 
+        <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: '-50px' }}
+          viewport={{ once: true, margin: "-50px" }}
           variants={{
             hidden: { opacity: 0 },
             show: {
               opacity: 1,
-              transition: { staggerChildren: 0.12 }
-            }
+              transition: { staggerChildren: 0.12 },
+            },
           }}
           className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
@@ -185,7 +222,11 @@ export default function Home() {
               key={idx}
               variants={{
                 hidden: { opacity: 0, y: 20 },
-                show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } }
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+                },
               }}
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
               className="flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/5 shadow-sm hover:shadow-lg transition-shadow group"
