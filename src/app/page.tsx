@@ -94,7 +94,7 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="wrap flex flex-wrap items-center justify-between gap-x-20 gap-y-12 pt-12 pb-20 sm:pt-18 sm:pb-26 md:flex-nowrap">
+        <section className="wrap flex flex-wrap items-center justify-between gap-x-16 gap-y-12 pt-8 pb-20 sm:pt-12 sm:pb-24 md:flex-nowrap">
           <div>
             <h1 className="max-w-[17ch] text-[clamp(2.125rem,4.4vw,3.25rem)] leading-[1.12] font-semibold tracking-[-0.025em] text-balance">
               Desenvolvo sistemas web, da interface ao banco de dados.
@@ -115,8 +115,8 @@ export default function Home() {
             alt="Foto de Fabio Echenique"
             loading="eager"
             quality={90}
-            sizes="240px"
-            className="w-50 shrink-0 rounded-xl md:w-60"
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 300px, 92vw"
+            className="w-full max-w-100 rounded-xl md:w-75 md:shrink-0 lg:w-100"
           />
         </section>
 
