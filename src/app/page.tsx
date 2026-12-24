@@ -50,11 +50,11 @@ const projects: Project[] = [
   {
     title: "DualSenseReader",
     description:
-      "Lê os comandos de um controle de PS5 e mostra cada botão, gatilho e analógico no navegador.",
+      "Lê os comandos de um controle de PS5 e mostra cada botão, gatilho, analógico e toque no touchpad direto no navegador.",
     techs: "WebSockets",
     badge: "Resposta em tempo real",
     image: dualsense,
-    alt: "Tela do leitor do controle DualSense",
+    alt: "Controle DualSense desenhado na tela, com botões, gatilho e touchpad acesos ao toque",
     contain: true,
     code: "https://github.com/fabinhose12/dualsense-reader",
   },
