@@ -1,13 +1,8 @@
 import type { Metadata } from 'next';
-import { Archivo } from 'next/font/google';
+import { Geist } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/components/ThemeProvider';
 
-const archivo = Archivo({
-  subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-archivo',
-});
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
 
 export const metadata: Metadata = {
   title: 'Portfólio - Fabio Echenique',
@@ -20,16 +15,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={archivo.variable} suppressHydrationWarning>
-      <body className="font-sans antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+    <html lang="pt-BR" className={geist.variable}>
+      <body className="font-sans text-[17px] leading-[1.6] antialiased">
+        {children}
       </body>
     </html>
   );
