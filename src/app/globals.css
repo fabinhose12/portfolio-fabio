@@ -1,20 +1,45 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #ffffff;
+  --ink: #15171a;
+  --muted: #565c64;
+  --line: #e2e4e7;
+  --soft: #f4f5f7;
+  --edge: #b9bec5;
+  --accent: #1e3a8a;
+}
+
+.dark {
+  --paper: #121315;
+  --ink: #eceef0;
+  --muted: #a4abb3;
+  --line: #2b2e33;
+  --soft: #1a1c1f;
+  --edge: #565c64;
+  --accent: #a9c1ff;
+}
+
 @theme inline {
-  --color-ink: #15171a;
-  --color-muted: #565c64;
-  --color-line: #e2e4e7;
-  --color-accent: #1e3a8a;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-edge: var(--edge);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist), Arial, sans-serif;
 }
 
 body {
-  background: #ffffff;
-  color: var(--color-ink);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -36,19 +61,19 @@ body {
   align-items: center;
   min-height: 3rem;
   padding-inline: 1.375rem;
-  border: 1px solid #b9bec5;
+  border: 1px solid var(--edge);
   border-radius: 0.5rem;
   font-weight: 500;
   &:hover {
-    border-color: var(--color-ink);
+    border-color: var(--ink);
   }
 }
 
 @utility btn-dark {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: #ffffff;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   &:hover {
-    background: #33373d;
+    background: color-mix(in srgb, var(--ink) 85%, var(--paper));
   }
 }

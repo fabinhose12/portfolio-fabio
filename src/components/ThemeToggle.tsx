@@ -10,7 +10,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-      className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-carbon hover:text-shell"
+      className="grid size-11 cursor-pointer place-items-center rounded-lg hover:bg-soft"
       aria-label="Alternar tema"
       title="Alternar tema"
     >
