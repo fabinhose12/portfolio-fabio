@@ -10,6 +10,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://fabioechenique.com'),
   title: 'Portfólio - Fabio Echenique',
   description: 'Portfólio de Engenharia de Software e Desenvolvimento Full Stack',
 };
