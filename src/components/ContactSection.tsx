@@ -1,6 +1,9 @@
+'use client';
+
 import { Mail } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { Orb } from './Orb';
+import { useLang } from './useLang';
 
 const email = 'echewfa@gmail.com';
 
@@ -10,15 +13,19 @@ const socials = [
 ];
 
 export function ContactSection() {
+  const { t } = useLang();
+
   return (
     <section id="contato" className="wrap scroll-mt-16 pt-20 pb-28">
       <Orb depth={0.05} className="-bottom-15 -left-15 size-105 opacity-25 blur-3xl" />
       <Orb depth={0.05} className="top-5 -right-15 size-105 opacity-25 blur-3xl" />
       <div data-reveal className="glass relative rounded-[2rem] px-6 py-10 text-center md:p-16">
-        <h2 className="heading">Vamos conversar?</h2>
+        <h2 className="heading">{t('Vamos conversar?', 'Shall we talk?')}</h2>
         <p className="mx-auto mt-5 mb-9 max-w-[46ch] text-lg text-[#cfcbd8]">
-          Estou aberto a oportunidades, colaborações ou um bom papo sobre
-          tecnologia.
+          {t(
+            'Estou aberto a oportunidades, colaborações ou um bom papo sobre tecnologia.',
+            'I\'m open to opportunities, collaborations or a good chat about technology.',
+          )}
         </p>
         <a
           href={`mailto:${email}`}

@@ -11,8 +11,12 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://fabioechenique.com'),
-  title: 'Portfólio - Fabio Echenique',
+  // O <title> da aba fica no Navbar, porque muda com o idioma.
   description: 'Portfólio de Engenharia de Software e Desenvolvimento Full Stack',
+  openGraph: {
+    title: 'Portfólio - Fabio Echenique',
+    description: 'Portfólio de Engenharia de Software e Desenvolvimento Full Stack',
+  },
 };
 
 export default function RootLayout({

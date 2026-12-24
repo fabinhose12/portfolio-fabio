@@ -1,3 +1,5 @@
+"use client";
+
 import Image, { type StaticImageData } from "next/image";
 import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -7,18 +9,21 @@ import { Orb } from "@/components/Orb";
 import { SectionTitle } from "@/components/SectionTitle";
 import { SkillsSection } from "@/components/SkillsSection";
 import { TypingText } from "@/components/TypingText";
+import { useLang } from "@/components/useLang";
 import apae from "@/assets/apae.webp";
 import dualsense from "@/assets/dualsense.webp";
 import npc from "@/assets/npc.webp";
 import tarefas from "@/assets/tarefas.webp";
 
+type Text = { pt: string; en: string };
+
 type Project = {
   title: string;
-  description: string;
+  description: Text;
   techs: string;
-  badge: string;
+  badge: Text;
   image: StaticImageData;
-  alt: string;
+  alt: Text;
   wide?: boolean;
   contain?: boolean;
   code?: string;
@@ -28,50 +33,84 @@ type Project = {
 const projects: Project[] = [
   {
     title: "APAE de Cerquilho",
-    description:
-      "Plataforma para a APAE captar e gerenciar doadores mensais. O morador escolhe o valor e segue para o WhatsApp; a secretaria acompanha tudo em um painel próprio.",
+    description: {
+      pt: "Plataforma para a APAE captar e gerenciar doadores mensais. O morador escolhe o valor e segue para o WhatsApp; a secretaria acompanha tudo em um painel próprio.",
+      en: "A platform for APAE, a Brazilian disability support charity, to find and manage monthly donors. Residents choose an amount and continue on WhatsApp; the office tracks everything in its own dashboard.",
+    },
     techs: "Next.js, TypeScript, PostgreSQL",
-    badge: "Doações mensais para a APAE",
+    badge: {
+      pt: "Doações mensais para a APAE",
+      en: "Monthly donations for APAE",
+    },
     image: apae,
-    alt: "Página inicial do Sócio Contribuinte da APAE de Cerquilho",
+    alt: {
+      pt: "Página inicial do Sócio Contribuinte da APAE de Cerquilho",
+      en: "Home page of the APAE de Cerquilho monthly donor site",
+    },
     wide: true,
     code: "https://github.com/fabinhose12/socio-apae-cerquilho",
     live: "https://socio-apae-cerquilho.vercel.app",
   },
   {
     title: "NPC Consultoria",
-    description:
-      "Site para uma consultoria de treino e alimentação, com antes e depois, cardápios e contato pelo WhatsApp.",
+    description: {
+      pt: "Site para uma consultoria de treino e alimentação, com antes e depois, cardápios e contato pelo WhatsApp.",
+      en: "A website for a training and nutrition coaching business, with before and after photos, meal plans and contact through WhatsApp.",
+    },
     techs: "Next.js, React, Tailwind",
-    badge: "Em progresso",
+    badge: {
+      pt: "Em progresso",
+      en: "In progress",
+    },
     image: npc,
-    alt: "Seção de exemplos de cardápios do site da NPC Consultoria",
+    alt: {
+      pt: "Seção de exemplos de cardápios do site da NPC Consultoria",
+      en: "Sample meal plans section of the NPC Consultoria website",
+    },
   },
   {
     title: "DualSenseReader",
-    description:
-      "Lê os comandos de um controle de PS5 e mostra cada botão, gatilho, analógico e toque no touchpad direto no navegador.",
+    description: {
+      pt: "Lê os comandos de um controle de PS5 e mostra cada botão, gatilho, analógico e toque no touchpad direto no navegador.",
+      en: "Reads the inputs of a PS5 controller and shows every button, trigger, stick and touchpad touch right in the browser.",
+    },
     techs: "WebSockets",
-    badge: "Resposta em tempo real",
+    badge: {
+      pt: "Resposta em tempo real",
+      en: "Real-time response",
+    },
     image: dualsense,
-    alt: "Controle DualSense desenhado na tela, com botões, gatilho e touchpad acesos ao toque",
+    alt: {
+      pt: "Controle DualSense desenhado na tela, com botões, gatilho e touchpad acesos ao toque",
+      en: "DualSense controller drawn on screen, with buttons, trigger and touchpad lighting up when touched",
+    },
     contain: true,
     code: "https://github.com/fabinhose12/dualsense-reader",
   },
   {
     title: "Task Management System",
-    description:
-      "Sistema de gestão de tarefas com autenticação JWT, validação de dados e documentação Swagger.",
+    description: {
+      pt: "Sistema de gestão de tarefas com autenticação JWT, validação de dados e documentação Swagger.",
+      en: "A task management system with JWT authentication, data validation and Swagger documentation.",
+    },
     techs: "NestJS, Next.js, Prisma",
-    badge: "Cada conta protegida por login",
+    badge: {
+      pt: "Cada conta protegida por login",
+      en: "Every account protected by login",
+    },
     image: tarefas,
-    alt: "Lista de tarefas com autor e responsável de cada uma",
+    alt: {
+      pt: "Lista de tarefas com autor e responsável de cada uma",
+      en: "Task list showing the author and assignee of each task",
+    },
     wide: true,
     code: "https://github.com/fabinhose12/ToDo",
   },
 ];
 
 function ProjectCard({ title, description, techs, badge, image, alt, wide, contain, code, live }: Project) {
+  const { lang, t } = useLang();
+
   return (
     <article data-reveal className={wide ? "md:col-span-2" : undefined}>
       <div
@@ -81,7 +120,7 @@ function ProjectCard({ title, description, techs, badge, image, alt, wide, conta
         <div className="relative h-[clamp(210px,31vw,400px)] bg-[#0b0f1c]">
           <Image
             src={image}
-            alt={alt}
+            alt={alt[lang]}
             fill
             quality={90}
             sizes={
@@ -99,19 +138,19 @@ function ProjectCard({ title, description, techs, badge, image, alt, wide, conta
           <h3 className="mb-2.5 font-display text-2xl leading-tight font-bold tracking-[-0.02em]">
             {title}
           </h3>
-          <p className="mb-4.5 max-w-[62ch] text-muted">{description}</p>
+          <p className="mb-4.5 max-w-[62ch] text-muted">{description[lang]}</p>
           <div className="mt-auto flex flex-wrap items-center gap-x-5.5 gap-y-1">
             <span className="rounded-full bg-accent/16 px-4 py-1 text-[15px] font-semibold text-soft">
-              {badge}
+              {badge[lang]}
             </span>
             {live && (
-              <a className="text-link" href={live} target="_blank" rel="noopener noreferrer" aria-label={`Abrir projeto: ${title}`}>
-                Abrir projeto
+              <a className="text-link" href={live} target="_blank" rel="noopener noreferrer" aria-label={`${t("Abrir projeto", "Open project")}: ${title}`}>
+                {t("Abrir projeto", "Open project")}
               </a>
             )}
             {code && (
-              <a className="text-link" href={code} target="_blank" rel="noopener noreferrer" aria-label={`Ver código: ${title}`}>
-                Ver código
+              <a className="text-link" href={code} target="_blank" rel="noopener noreferrer" aria-label={`${t("Ver código", "View code")}: ${title}`}>
+                {t("Ver código", "View code")}
               </a>
             )}
           </div>
@@ -122,6 +161,8 @@ function ProjectCard({ title, description, techs, badge, image, alt, wide, conta
 }
 
 export default function Home() {
+  const { lang, t } = useLang();
+
   return (
     <div className="relative overflow-hidden">
       <Orb depth={0.1} className="top-30 -left-35 size-105 opacity-35 blur-3xl" />
@@ -139,7 +180,7 @@ export default function Home() {
         >
           <p className="glass mb-7.5 inline-flex animate-enter items-center gap-3 rounded-full px-5 py-2 text-base">
             <span aria-hidden="true" className="size-2.5 animate-halo rounded-full bg-green-400" />
-            Pronto para novos desafios
+            {t("Pronto para novos desafios", "Ready for new challenges")}
           </p>
           <h1 className="animate-enter font-display text-[clamp(2.75rem,12.2vw,10.5rem)] leading-[0.9] font-black tracking-[-0.055em] uppercase [animation-delay:0.12s]">
             <span className="block">Fabio</span>{" "}
@@ -148,11 +189,11 @@ export default function Home() {
             </span>
           </h1>
           <p className="mt-8 min-h-[1.4em] animate-enter text-[clamp(1.25rem,2.3vw,1.8rem)] leading-[1.4] font-medium [animation-delay:0.24s]">
-            <TypingText />
+            <TypingText key={lang} />
           </p>
           <div className="mt-10 flex animate-enter flex-wrap justify-center gap-3.5 [animation-delay:0.36s]">
-            <a className="pill bg-white text-paper hover:bg-soft" href="#projetos">Ver projetos</a>
-            <a className="pill glass hover:bg-white/10" href="#contato">Entrar em contato</a>
+            <a className="pill bg-white text-paper hover:bg-soft" href="#projetos">{t("Ver projetos", "See projects")}</a>
+            <a className="pill glass hover:bg-white/10" href="#contato">{t("Entrar em contato", "Get in touch")}</a>
           </div>
         </section>
 
@@ -160,7 +201,7 @@ export default function Home() {
         <SkillsSection />
 
         <section id="projetos" className="wrap scroll-mt-20 py-20">
-          <SectionTitle label="Projetos">Projetos em destaque</SectionTitle>
+          <SectionTitle label={t("Projetos", "Projects")}>{t("Projetos em destaque", "Featured projects")}</SectionTitle>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <ProjectCard key={project.title} {...project} />

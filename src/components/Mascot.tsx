@@ -1,9 +1,15 @@
+'use client';
+
+import { useLang } from './useLang';
+
 /** Versão anime do Fabio; o balão aparece ao passar o mouse, tocar ou focar. */
 export function Mascot({ className }: { className?: string }) {
+  const { t } = useLang();
+
   return (
-    <button type="button" aria-label="Mascote do Fabio dizendo: Bora codar?" className={`group cursor-pointer ${className}`}>
+    <button type="button" aria-label={t('Mascote do Fabio dizendo: Bora codar?', 'Fabio\'s mascot saying: Let\'s code?')} className={`group cursor-pointer ${className}`}>
       <span className="absolute bottom-full left-1/2 rounded-[20px_20px_20px_4px] bg-white px-4 py-2 text-base font-semibold whitespace-nowrap text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100">
-        Bora codar?
+        {t('Bora codar?', 'Let\'s code?')}
       </span>
       <svg viewBox="0 0 320 350" aria-hidden="true" className="block w-full animate-float overflow-visible">
         <path d="M66 330c-8-58 26-98 94-98s102 40 94 98c-1 9-7 14-16 14H82c-9 0-15-5-16-14z" fill="#c8793a" />

@@ -1,15 +1,27 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useLang } from './useLang';
 
-const phrases = [
-  'Desenvolvedor full stack',
-  'TypeScript, React e Next.js',
-  'Node.js e NestJS',
-  'Da interface ao banco de dados',
-];
+const phrasesByLang = {
+  pt: [
+    'Desenvolvedor full stack',
+    'TypeScript, React e Next.js',
+    'Node.js e NestJS',
+    'Da interface ao banco de dados',
+  ],
+  en: [
+    'Full stack developer',
+    'TypeScript, React and Next.js',
+    'Node.js and NestJS',
+    'From interface to database',
+  ],
+};
 
+/** Use com key={lang}: trocar de idioma recomeça a digitação. */
 export function TypingText() {
+  const { lang, t } = useLang();
+  const phrases = phrasesByLang[lang];
   const [text, setText] = useState(phrases[0]);
 
   useEffect(() => {
@@ -35,12 +47,15 @@ export function TypingText() {
     }
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [phrases]);
 
   return (
     <>
       <span className="sr-only">
-        Desenvolvedor full stack: TypeScript, React, Next.js e Node.js
+        {t(
+          'Desenvolvedor full stack: TypeScript, React, Next.js e Node.js',
+          'Full stack developer: TypeScript, React, Next.js and Node.js',
+        )}
       </span>
       <span aria-hidden="true">
         {text}
