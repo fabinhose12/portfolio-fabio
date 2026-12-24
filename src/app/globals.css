@@ -3,18 +3,76 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #e9ecee;
+  --ink: #15181b;
+  --muted: #4c545b;
+  --line: #c3cacf;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #ededed;
+  --paper: #15181b;
+  --ink: #e9ecee;
+  --muted: #a3acb3;
+  --line: #363d43;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  /* Iguais nos dois temas: o laranja sempre leva texto escuro. */
+  --color-signal: #ff5c2e;
+  --color-carbon: #15181b;
+  --color-shell: #f4f6f7;
+  --font-sans: var(--font-archivo), Arial, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@utility display {
+  font-stretch: 78%;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility text-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+/* Botões do controle no topo da página */
+.pad [data-b] {
+  fill: #2a2f34;
+}
+.pad [data-b][data-on="true"] {
+  fill: var(--color-signal);
 }
