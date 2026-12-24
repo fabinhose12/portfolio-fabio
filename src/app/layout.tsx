@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
+import { Montserrat, Poppins } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/components/ThemeProvider';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
+const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat' });
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-poppins',
+});
 
 export const metadata: Metadata = {
   title: 'Portfólio - Fabio Echenique',
@@ -16,16 +20,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={geist.variable} suppressHydrationWarning>
-      <body className="font-sans text-[17px] leading-[1.6] antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+    <html lang="pt-BR" className={`${montserrat.variable} ${poppins.variable}`}>
+      <body className="font-sans text-[17px] leading-[1.7] antialiased">
+        {children}
       </body>
     </html>
   );
