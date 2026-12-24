@@ -51,7 +51,6 @@ const projects: (Project & { image: StaticImageData; alt: string })[] = [
       "Sistema de gestão de tarefas com autenticação JWT, validação de dados e documentação Swagger.",
     techs: "NestJS, Next.js, TypeScript, Prisma",
     code: "https://github.com/fabinhose12/ToDo",
-    live: "https://to-do-two-peach.vercel.app",
     image: tarefas,
     alt: "Lista de tarefas com autor e responsável de cada uma",
   },
