@@ -50,7 +50,7 @@ const projects: Project[] = [
       en: "Radar de Recompra list, with customers grouped as overdue, today, next 3 days and inactive",
     },
     full: true,
-    live: "https://radar-recompra-mu.vercel.app/?de=portfolio",
+    live: "https://radarvendas.vercel.app/?de=portfolio",
   },
   {
     title: "APAE de Cerquilho",
