@@ -13,6 +13,7 @@ import { useLang } from "@/components/useLang";
 import apae from "@/assets/apae.webp";
 import dualsense from "@/assets/dualsense.webp";
 import npc from "@/assets/npc.webp";
+import radar from "@/assets/radar.webp";
 import tarefas from "@/assets/tarefas.webp";
 
 type Text = { pt: string; en: string };
@@ -25,12 +26,32 @@ type Project = {
   image: StaticImageData;
   alt: Text;
   wide?: boolean;
+  full?: boolean;
   contain?: boolean;
   code?: string;
   live?: string;
 };
 
 const projects: Project[] = [
+  {
+    title: "Radar de Recompra",
+    description: {
+      pt: "Mostra ao vendedor para quais clientes ligar, prevendo a próxima compra pelo histórico de pedidos. Também indica quem visitar no caminho até um cliente.",
+      en: "Shows salespeople which customers to call by predicting each one's next purchase from their order history. It also suggests who to visit on the way to a customer.",
+    },
+    techs: "Next.js, TypeScript, Prisma, SQLite",
+    badge: {
+      pt: "Demonstração com dados fictícios",
+      en: "Demo with fictional data",
+    },
+    image: radar,
+    alt: {
+      pt: "Lista do Radar de Recompra, com clientes separados em atrasados, hoje, próximos 3 dias e parados",
+      en: "Radar de Recompra list, with customers grouped as overdue, today, next 3 days and inactive",
+    },
+    full: true,
+    live: "https://radar-recompra-mu.vercel.app/?de=portfolio",
+  },
   {
     title: "APAE de Cerquilho",
     description: {
@@ -108,13 +129,13 @@ const projects: Project[] = [
   },
 ];
 
-function ProjectCard({ title, description, techs, badge, image, alt, wide, contain, code, live }: Project) {
+function ProjectCard({ title, description, techs, badge, image, alt, wide, full, contain, code, live }: Project) {
   const { lang, t } = useLang();
 
   return (
-    <article data-reveal className={wide ? "md:col-span-2" : undefined}>
+    <article data-reveal className={full ? "md:col-span-2 lg:col-span-3" : wide ? "md:col-span-2" : undefined}>
       <div
-        data-tilt={wide ? 8 : 20}
+        data-tilt={wide || full ? 8 : 20}
         className="glass flex h-full flex-col overflow-hidden rounded-[2rem]"
       >
         <div className="relative h-[clamp(210px,31vw,400px)] bg-[#0b0f1c]">
@@ -124,7 +145,9 @@ function ProjectCard({ title, description, techs, badge, image, alt, wide, conta
             fill
             quality={90}
             sizes={
-              wide
+              full
+                ? "(min-width: 1280px) 1240px, 92vw"
+                : wide
                 ? "(min-width: 1280px) 820px, (min-width: 1024px) 64vw, 92vw"
                 : "(min-width: 768px) 640px, 92vw"
             }
