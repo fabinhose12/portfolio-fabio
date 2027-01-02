@@ -9,7 +9,7 @@ import { useLang } from './useLang';
 
 const facts = [
   { icon: Code, title: 'Full stack', pt: 'Da interface ao banco de dados.', en: 'From interface to database.' },
-  { icon: GraduationCap, title: 'Anhanguera', pt: 'Cursando o 7º semestre.', en: 'Currently in my 7th semester.' },
+  { icon: GraduationCap, title: 'Anhanguera', pt: 'Cursando o 7º semestre de Sistemas de Informação.', en: 'Currently in my 7th semester of Information Systems.' },
 ];
 
 export function AboutSection() {
